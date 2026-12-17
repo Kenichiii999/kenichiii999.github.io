@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenichi — game aneh, video aneh</title>
+<meta name="description" content="Halaman Kenichi: Oddquarium, game akuarium ikan aneh; HuhWhat?, Shorts animasi; dan repo GitHub-nya.">
+<link rel="icon" href="assets/mata.png">
+<style>
+  :root{
+    --sea:#062a42;
+    --sea-deep:#041c2e;
+    --panel:#0a3a57;
+    --panel-edge:#12506f;
+    --foam:#e8f6fb;
+    --foam-dim:#a9cbdc;
+    --sand:#e6c98a;
+    --coin:#ffc93c;
+    --teal:#1fb6a6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--sea);
+    color:var(--foam);
+    font-family:ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:28px 18px 0;position:relative;z-index:2}
+
+  /* bubbles */
+  .bubbles{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  .bubbles i{
+    position:absolute;bottom:-40px;border-radius:50%;
+    border:2px solid rgba(190,230,245,.35);
+    background:rgba(190,230,245,.08);
+    animation:rise linear infinite;
+  }
+  @keyframes rise{to{transform:translateY(-115vh)}}
+  @media (prefers-reduced-motion:reduce){
+    .bubbles i,.fish,.bob{animation:none}
+  }
+
+  header{text-align:center;padding:18px 0 6px}
+  .tank{
+    position:relative;height:150px;margin:0 auto 10px;max-width:520px;
+  }
+  .fish{position:absolute;image-rendering:pixelated;animation:swim 7s ease-in-out infinite alternate}
+  .fish.mata{width:150px;left:4%;top:16px}
+  .fish.es{width:128px;right:6%;top:2px;animation-duration:9s;animation-delay:-3s}
+  .fish.pelangi{width:138px;left:36%;bottom:0;animation-duration:8s;animation-delay:-5s}
+  @keyframes swim{from{transform:translateX(-14px) translateY(0)}to{transform:translateX(14px) translateY(-10px)}}
+  h1{font-size:2.6rem;letter-spacing:.01em;line-height:1.1}
+  .tagline{color:var(--foam-dim);font-size:1.05rem;max-width:34ch;margin:10px auto 0}
+  .tagline b{color:var(--sand);font-weight:600}
+
+  h2{font-size:1.15rem;margin:34px 0 12px;color:var(--sand)}
+  .card{
+    display:flex;gap:16px;align-items:center;
+    background:var(--panel);
+    border:3px solid var(--panel-edge);
+    border-radius:14px;
+    padding:18px;
+    color:inherit;text-decoration:none;
+    box-shadow:0 4px 0 var(--sea-deep);
+    min-height:88px;
+  }
+  .card + .card{margin-top:14px}
+  .card:active{transform:translateY(2px);box-shadow:0 2px 0 var(--sea-deep)}
+  .card:focus-visible{outline:3px solid var(--coin);outline-offset:3px}
+  .card img{width:84px;height:auto;image-rendering:pixelated;flex:none}
+  .card img.logo{border-radius:50%;width:76px;height:76px}
+  .card h3{font-size:1.25rem;line-height:1.25}
+  .card p{color:var(--foam-dim);font-size:.95rem;margin-top:3px}
+  .card .go{
+    margin-left:auto;flex:none;align-self:center;
+    background:var(--coin);color:#4a3200;font-weight:700;
+    padding:10px 16px;border-radius:10px;font-size:.95rem;
+    box-shadow:0 3px 0 #b98a12;white-space:nowrap;
+  }
+  .card .go.teal{background:var(--teal);color:#03302a;box-shadow:0 3px 0 #0f7a6e}
+  .sublinks{margin:10px 4px 0;font-size:.92rem;color:var(--foam-dim)}
+  .sublinks a{color:var(--foam);text-decoration:underline;text-underline-offset:3px;padding:6px 2px;display:inline-block}
+
+  .repos{list-style:none}
+  .repos li{border-top:2px solid var(--panel-edge)}
+  .repos li:last-child{border-bottom:2px solid var(--panel-edge)}
+  .repos a{
+    display:flex;align-items:baseline;gap:10px;
+    padding:14px 6px;color:inherit;text-decoration:none;min-height:52px;
+  }
+  .repos a:focus-visible{outline:3px solid var(--coin);outline-offset:-3px}
+  .repos .name{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-weight:700;color:var(--coin)}
+  .repos .desc{color:var(--foam-dim);font-size:.92rem}
+
+  footer{margin-top:44px}
+  .sand{
+    background:var(--sand);color:#5c4514;
+    padding:22px 18px 30px;text-align:center;position:relative;
+  }
+  .sand img.snail{width:92px;image-rendering:pixelated;display:block;margin:-58px auto 4px}
+  .sand img.chest{width:64px;image-rendering:pixelated;vertical-align:middle}
+  .sand p{font-size:.92rem}
+  .bob{animation:bob 3.2s ease-in-out infinite alternate}
+  @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+  @media (max-width:480px){
+    h1{font-size:2.15rem}
+    .tank{height:128px}
+    .fish.mata{width:118px}.fish.es{width:102px}.fish.pelangi{width:110px}
+    .card{padding:15px;gap:13px}
+    .card img{width:66px}.card img.logo{width:62px;height:62px}
+    .card .go{padding:9px 12px}
+  }
+</style>
+</head>
+<body>
+<div class="bubbles" aria-hidden="true">
+  <i style="left:6%;width:14px;height:14px;animation-duration:13s"></i>
+  <i style="left:16%;width:8px;height:8px;animation-duration:10s;animation-delay:-4s"></i>
+  <i style="left:48%;width:18px;height:18px;animation-duration:16s;animation-delay:-8s"></i>
+  <i style="left:72%;width:10px;height:10px;animation-duration:11s;animation-delay:-2s"></i>
+  <i style="left:88%;width:15px;height:15px;animation-duration:14s;animation-delay:-6s"></i>
+  <i style="left:94%;width:7px;height:7px;animation-duration:9s;animation-delay:-1s"></i>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="tank" aria-hidden="true">
+      <img class="fish mata" src="assets/mata.png" alt="">
+      <img class="fish es" src="assets/es.png" alt="">
+      <img class="fish pelangi" src="assets/pelangi.png" alt="">
+    </div>
+    <h1>Kenichi</h1>
+    <p class="tagline">Bikin <b>game aneh</b> dan <b>video aneh</b>, dibantu AI. Ikan bermata tiga di atas itu salah satu karyanya.</p>
+  </header>
+
+  <main>
+    <h2>Main dulu</h2>
+    <a class="card" href="https://oddquarium.vercel.app">
+      <img src="assets/mata.png" alt="Mata Tiga, ikan oranye bermata tiga dari Oddquarium">
+      <span>
+        <h3>Oddquarium</h3>
+        <p>Game akuarium pixel: kasih makan ikan aneh, kumpulin koin, lawan Mulut Melayang. Langsung main di browser, tanpa download.</p>
+      </span>
+      <span class="go">Main</span>
+    </a>
+    <p class="sublinks">Kode sumbernya terbuka di <a href="https://github.com/Kenichiii999/oddquarium">GitHub</a>.</p>
+
+    <h2>Nonton</h2>
+    <a class="card" href="https://youtube.com/@huhwhat999">
+      <img class="logo" src="assets/dan-logo.png" alt="Logo HuhWhat?: wajah Dan kebingungan">
+      <span>
+        <h3>HuhWhat?</h3>
+        <p>Shorts animasi benda-benda aneh gaya Tex Avery, bareng Dan yang selalu kena apesnya.</p>
+      </span>
+      <span class="go teal">Nonton</span>
+    </a>
+
+    <h2>Kode</h2>
+    <ul class="repos">
+      <li><a href="https://github.com/Kenichiii999/oddquarium">
+        <span class="name">oddquarium</span>
+        <span class="desc">game akuarium ikan aneh (Phaser)</span></a></li>
+      <li><a href="https://github.com/Kenichiii999/token-radar-01">
+        <span class="name">token-radar-01</span>
+        <span class="desc">eksperimen radar token</span></a></li>
+      <li><a href="https://github.com/Kenichiii999/tiny-chess-01">
+        <span class="name">tiny-chess-01</span>
+        <span class="desc">catur mungil</span></a></li>
+      <li><a href="https://github.com/Kenichiii999">
+        <span class="name">semua repo</span>
+        <span class="desc">github.com/Kenichiii999</span></a></li>
+    </ul>
+  </main>
+</div>
+
+<footer>
+  <div class="sand">
+    <img class="snail bob" src="assets/snail.png" alt="Siput Koin dari Oddquarium">
+    <p>Siputnya lagi ngumpulin koin. <img class="chest" src="assets/chest.png" alt=""> Halaman ini dibuat bareng Musewi, asisten AI-nya Kenichi.</p>
+  </div>
+</footer>
+</body>
+</html>
