@@ -1,3 +1,3 @@
-# Kenichi
+# kenichi.loc.cc
 
-Halaman profil Kenichi: Oddquarium, HuhWhat?, dan repo GitHub. Live di https://kenichi.loc.cc (GitHub Pages).
+Retro arcade hub: Oddquarium + HuhWhat? YouTube.
